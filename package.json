@@ -1,0 +1,28 @@
+{
+  "name": "@urule/widget-sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "ulid": "^2.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3",
+    "vitest": "^3.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/urule-os/widget-sdk.git"
+  },
+  "homepage": "https://github.com/urule-os/widget-sdk",
+  "bugs": {
+    "url": "https://github.com/urule-os/widget-sdk/issues"
+  },
+  "license": "Apache-2.0"
+}
