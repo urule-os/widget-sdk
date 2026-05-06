@@ -6,6 +6,8 @@ import type {
   WidgetResizePayload,
   WidgetActionPayload,
   WidgetDataRequest,
+  WidgetPeerMessagePayload,
+  WidgetPeerSendPayload,
 } from '../types.js';
 
 export class WidgetClientBridge {
@@ -79,6 +81,36 @@ export class WidgetClientBridge {
 
   onDestroy(cb: () => void): void {
     this.handlers.set('host:destroy', cb);
+  }
+
+  /**
+   * Send a peer message to another widget in the same workspace.
+   * Use `target: '*'` to broadcast. Topic is caller-defined; namespace
+   * it (`'mywidget:item-selected'`) to avoid colliding with peers.
+   */
+  sendToPeer<T>(payload: WidgetPeerSendPayload<T>): void {
+    this.postMessage({
+      type: 'widget:peer-send',
+      widgetId: this.widgetId,
+      payload,
+      timestamp: Date.now(),
+    });
+  }
+
+  /**
+   * Convenience: broadcast to every widget in the workspace.
+   */
+  broadcastToPeers<T>(topic: string, data: T): void {
+    this.sendToPeer<T>({ target: '*', topic, data });
+  }
+
+  /**
+   * Subscribe to peer messages addressed to this widget. The host
+   * stamps `payload.from` with the originator's widgetId so spoofing
+   * isn't possible from a malicious widget.
+   */
+  onPeerMessage<T = unknown>(cb: (payload: WidgetPeerMessagePayload<T>) => void): void {
+    this.handlers.set('host:peer-message', cb as (payload: unknown) => void);
   }
 
   destroy(): void {
